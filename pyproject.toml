@@ -1,0 +1,24 @@
+[project]
+name = "iped-webapi-launcher"
+version = "1.0.0"
+description = "Interface gráfica para iniciar o iped-webapi.jar"
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-qt>=4.4", "radon>=6", "pyinstaller>=6"]
+
+[project.gui-scripts]
+iped-webapi-launcher = "iped_launcher.app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+qt_api = "pyside6"

@@ -1,0 +1,30 @@
+name: build-windows-exe
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q
+      - name: Build exe
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name IPED-WebAPI-Launcher --icon assets/icon.ico --paths src run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IPED-WebAPI-Launcher
+          path: dist/IPED-WebAPI-Launcher.exe
